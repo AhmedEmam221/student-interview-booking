@@ -18,7 +18,6 @@
                             200: '#bae6fd',
                             300: '#7dd3fc',
                             400: '#38bdf8',
-                            400: '#38bdf8',
                             500: '#0ea5e9',
                             600: '#0284c7',
                             700: '#0369a1',
@@ -45,60 +44,119 @@
     
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     
+    <style>
+        /* Sidebar transition */
+        .sidebar {
+            transition: width 0.3s ease, padding 0.3s ease;
+        }
+        .sidebar.collapsed {
+            width: 5rem;
+        }
+        .sidebar.collapsed .sidebar-text,
+        .sidebar.collapsed .sidebar-title,
+        .sidebar.collapsed .logout-text {
+            display: none;
+        }
+        .sidebar.collapsed .nav-link {
+            justify-content: center;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .sidebar.collapsed .nav-link i {
+            margin-right: 0;
+        }
+        .sidebar.collapsed .logo-text {
+            display: none;
+        }
+        .sidebar.collapsed .logo-icon {
+            margin-right: 0;
+        }
+        
+        /* Content area transition */
+        .content-area {
+            transition: margin-left 0.3s ease;
+        }
+        .content-area.sidebar-collapsed {
+            margin-left: 5rem;
+        }
+        @media (min-width: 1024px) {
+            .content-area {
+                margin-left: 16rem;
+            }
+        }
+        
+        /* Top bar transition */
+        .top-bar {
+            transition: left 0.3s ease, width 0.3s ease;
+        }
+        @media (min-width: 1024px) {
+            .top-bar {
+                left: 16rem;
+                width: calc(100% - 16rem);
+            }
+            .top-bar.sidebar-collapsed {
+                left: 5rem;
+                width: calc(100% - 5rem);
+            }
+        }
+    </style>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
     @stack('styles')
 </head>
 <body class="bg-gray-50 min-h-screen">
-    <div class="flex min-h-screen">
+    <div class="flex min-h-screen" id="app">
         <!-- Sidebar -->
-        <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-orange-900 transform transition-transform duration-300 ease-in-out lg:translate-x-0" aria-label="Sidebar">
-            <div class="flex h-16 items-center justify-center border-b border-orange-800">
-                <a href="{{ route('highboard.dashboard') }}" class="text-xl font-bold text-white">
-                    <i class="fas fa-crown mr-2"></i>
-                    High Board
+        <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-50 w-64 bg-orange-900 transform transition-transform duration-300 ease-in-out lg:translate-x-0" aria-label="Sidebar">
+            <div class="flex h-16 items-center justify-center border-b border-orange-800 px-4">
+                <a href="{{ route('highboard.dashboard') }}" class="flex items-center text-white">
+                    <i class="fas fa-crown logo-icon mr-2 text-xl"></i>
+                    <span class="logo-text sidebar-text text-xl font-bold">High Board</span>
                 </a>
             </div>
             
             <nav class="mt-6 px-4" aria-label="Main navigation">
                 <ul class="space-y-1">
                     <li>
-                        <a href="{{ route('highboard.dashboard') }}" class="{{ request()->routeIs('highboard.dashboard') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
+                        <a href="{{ route('highboard.dashboard') }}" class="{{ request()->routeIs('highboard.dashboard') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} nav-link flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
                             <i class="fas fa-tachometer-alt mr-3 w-5 text-center"></i>
-                            Dashboard
+                            <span class="sidebar-text">Dashboard</span>
                         </a>
                     </li>
                     
                     <li>
-                        <a href="{{ route('highboard.applications.index') }}" class="{{ request()->routeIs('highboard.applications.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
+                        <a href="{{ route('highboard.applications.index') }}" class="{{ request()->routeIs('highboard.applications.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} nav-link flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
                             <i class="fas fa-file-alt mr-3 w-5 text-center"></i>
-                            Applications
+                            <span class="sidebar-text">Applications</span>
                         </a>
                     </li>
                     
                     <li>
-                        <a href="{{ route('highboard.reports.index') }}" class="{{ request()->routeIs('highboard.reports.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
+                        <a href="{{ route('highboard.reports.index') }}" class="{{ request()->routeIs('highboard.reports.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} nav-link flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
                             <i class="fas fa-chart-bar mr-3 w-5 text-center"></i>
-                            Reports
+                            <span class="sidebar-text">Reports</span>
                         </a>
                     </li>
                     
                     <li>
-                        <a href="{{ route('highboard.schedule.index') }}" class="{{ request()->routeIs('highboard.schedule.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
+                        <a href="{{ route('highboard.schedule.index') }}" class="{{ request()->routeIs('highboard.schedule.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} nav-link flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
                             <i class="fas fa-calendar-alt mr-3 w-5 text-center"></i>
-                            Schedule
+                            <span class="sidebar-text">Schedule</span>
                         </a>
                     </li>
                     
                     <li>
-                        <a href="{{ route('highboard.tracks.index') }}" class="{{ request()->routeIs('highboard.tracks.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
+                        <a href="{{ route('highboard.tracks.index') }}" class="{{ request()->routeIs('highboard.tracks.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} nav-link flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
                             <i class="fas fa-tags mr-3 w-5 text-center"></i>
-                            Subtracks
+                            <span class="sidebar-text">Subtracks</span>
                         </a>
                     </li>
                     
                     <li>
-                        <a href="{{ route('highboard.board-members.index') }}" class="{{ request()->routeIs('highboard.board-members.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
+                        <a href="{{ route('highboard.board-members.index') }}" class="{{ request()->routeIs('highboard.board-members.*') ? 'bg-orange-800 text-white' : 'text-orange-100 hover:bg-orange-800 hover:text-white' }} nav-link flex items-center px-4 py-3 text-base font-medium rounded-lg transition-colors">
                             <i class="fas fa-users mr-3 w-5 text-center"></i>
-                            Board Members
+                            <span class="sidebar-text">Board Members</span>
                         </a>
                     </li>
                 </ul>
@@ -109,18 +167,26 @@
                     @csrf
                     <button type="submit" class="w-full flex items-center px-4 py-3 text-orange-100 hover:bg-orange-800 hover:text-white rounded-lg transition-colors">
                         <i class="fas fa-sign-out-alt mr-3 w-5 text-center"></i>
-                        Logout
+                        <span class="logout-text sidebar-text">Logout</span>
                     </button>
                 </form>
             </div>
         </aside>
 
         <!-- Main Content -->
-        <div class="flex-1 lg:ml-64">
+        <div class="flex-1 content-area" id="contentArea">
             <!-- Top Bar -->
-            <header class="sticky top-0 z-40 bg-white shadow-sm">
+            <header class="sticky top-0 z-40 bg-white shadow-sm top-bar" id="topBar">
                 <div class="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
-                    <h1 class="text-xl font-semibold text-gray-900">{{ $title ?? 'Dashboard' }}</h1>
+                    <div class="flex items-center">
+                        <button id="sidebarToggle" class="lg:hidden p-2 rounded-md text-gray-500 hover:bg-gray-100" aria-label="Toggle sidebar">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <button id="sidebarCollapseToggle" class="hidden lg:flex p-2 rounded-md text-gray-500 hover:bg-gray-100 ml-2" aria-label="Collapse sidebar">
+                            <i class="fas fa-chevron-left" id="collapseIcon"></i>
+                        </button>
+                        <h1 class="text-xl font-semibold text-gray-900 ml-3">{{ $title ?? 'Dashboard' }}</h1>
+                    </div>
                     <div class="flex items-center space-x-4">
                         <div class="flex items-center space-x-2 text-sm text-gray-500">
                             <i class="fas fa-crown text-orange-600"></i>
@@ -165,6 +231,65 @@
             </main>
         </div>
     </div>
+    
+    <script>
+        // Sidebar toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const contentArea = document.getElementById('contentArea');
+            const topBar = document.getElementById('topBar');
+            const collapseToggle = document.getElementById('sidebarCollapseToggle');
+            const collapseIcon = document.getElementById('collapseIcon');
+            const mobileToggle = document.getElementById('sidebarToggle');
+            
+            // Check localStorage for sidebar state
+            const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+            if (isCollapsed) {
+                sidebar.classList.add('collapsed');
+                contentArea.classList.add('sidebar-collapsed');
+                topBar.classList.add('sidebar-collapsed');
+                if (collapseIcon) collapseIcon.classList.replace('fa-chevron-left', 'fa-chevron-right');
+            }
+            
+            // Desktop collapse toggle
+            if (collapseToggle) {
+                collapseToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('collapsed');
+                    contentArea.classList.toggle('sidebar-collapsed');
+                    topBar.classList.toggle('sidebar-collapsed');
+                    
+                    const isNowCollapsed = sidebar.classList.contains('collapsed');
+                    localStorage.setItem('sidebarCollapsed', isNowCollapsed);
+                    
+                    if (collapseIcon) {
+                        if (isNowCollapsed) {
+                            collapseIcon.classList.replace('fa-chevron-left', 'fa-chevron-right');
+                        } else {
+                            collapseIcon.classList.replace('fa-chevron-right', 'fa-chevron-left');
+                        }
+                    }
+                });
+            }
+            
+            // Mobile toggle
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('translate-x-0');
+                    sidebar.classList.toggle('-translate-x-full');
+                });
+            }
+            
+            // Close mobile sidebar when clicking outside
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth < 1024) {
+                    if (!sidebar.contains(e.target) && !mobileToggle.contains(e.target)) {
+                        sidebar.classList.remove('translate-x-0');
+                        sidebar.classList.add('-translate-x-full');
+                    }
+                }
+            });
+        });
+    </script>
     
     @stack('scripts')
 </body>

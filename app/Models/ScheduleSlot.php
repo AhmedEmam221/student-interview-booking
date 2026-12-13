@@ -43,11 +43,17 @@ class ScheduleSlot extends Model
 
     public function getAvailableSlotsAttribute()
     {
+        // Count how many board members are assigned to this slot
+        $boardMemberCount = $this->boardMembers()->where('board_members.is_active', true)->count();
+        
+        // Count how many interviews are already using board members for this slot
         $assignedCount = $this->applications()
             ->whereIn('status', ['Pending', 'Confirmed', 'Completed'])
             ->count();
         
-        return max(0, $this->max_interviews - $assignedCount);
+        // Available slots = board members assigned - already booked interviews
+        // But minimum 0
+        return max(0, $boardMemberCount - $assignedCount);
     }
 
     public function isFull()
@@ -75,7 +81,8 @@ class ScheduleSlot extends Model
         return $query->whereHas('boardMembers')
             ->where('is_active', true)
             ->where(function ($q) {
-                $q->whereRaw('(SELECT COUNT(*) FROM applications WHERE schedule_slot_id = schedule_slots.id AND status IN ("Pending", "Confirmed", "Completed")) < max_interviews');
+                // Available if there are fewer applications than board members assigned
+                $q->whereRaw('(SELECT COUNT(*) FROM applications WHERE schedule_slot_id = schedule_slots.id AND status IN ("Pending", "Confirmed", "Completed")) < (SELECT COUNT(*) FROM slot_board_member WHERE schedule_slot_id = schedule_slots.id)');
             });
     }
 }

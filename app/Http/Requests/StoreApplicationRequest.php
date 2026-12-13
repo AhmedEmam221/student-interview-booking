@@ -32,7 +32,18 @@ class StoreApplicationRequest extends FormRequest
             'activity_name' => ['nullable', 'required_if:joined_activity_before,true', 'string', 'max:255'],
             'hobbies' => ['nullable', 'string', 'max:1000'],
             'comments' => ['nullable', 'string', 'max:1000'],
-            'referral_code' => ['nullable', 'string', 'exists:board_members,referral_code'],
+            'referral_code' => ['nullable', 'string', 
+        function ($attribute, $value, $fail) {
+            if ($value) {
+                $exists = \App\Models\BoardMember::where('referral_code', $value)
+                    ->where('is_active', true)
+                    ->exists();
+                if (!$exists) {
+                    $fail('The selected referral code is invalid or the board member is inactive.');
+                }
+            }
+        }
+    ],
         ];
     }
 

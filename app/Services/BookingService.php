@@ -37,18 +37,8 @@ class BookingService
                 ]);
             }
 
-            // Check availability again with lock
-            $assignedCount = Application::where('schedule_slot_id', $slot->id)
-                ->whereIn('status', ['Pending', 'Confirmed', 'Completed'])
-                ->count();
-
-            if ($assignedCount >= $slot->max_interviews) {
-                throw ValidationException::withMessages([
-                    'schedule_slot_id' => 'This time slot is no longer available.',
-                ]);
-            }
-
-            // Get available board members for this slot
+            // FIRST: Check available board members for this slot (before checking assigned count)
+            // This ensures we know if there are actually board members available
             $availableBoardMembers = $slot->boardMembers()
                 ->where('board_members.is_active', true)
                 ->get();
@@ -56,6 +46,17 @@ class BookingService
             if ($availableBoardMembers->isEmpty()) {
                 throw ValidationException::withMessages([
                     'schedule_slot_id' => 'No board members available for this slot.',
+                ]);
+            }
+
+            // THEN: Check if slot has capacity (considering max_interviews)
+            $assignedCount = Application::where('schedule_slot_id', $slot->id)
+                ->whereIn('status', ['Pending', 'Confirmed', 'Completed'])
+                ->count();
+
+            if ($assignedCount >= $slot->max_interviews) {
+                throw ValidationException::withMessages([
+                    'schedule_slot_id' => 'This time slot is no longer available.',
                 ]);
             }
 

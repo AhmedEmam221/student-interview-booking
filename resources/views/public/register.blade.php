@@ -243,7 +243,7 @@
                         <input type="date" id="preferred_date" name="preferred_date" value="{{ old('preferred_date') }}" required
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
                             min="{{ now()->format('Y-m-d') }}"
-                            max="2026-10-07">
+                            max="2026-12-17">
                     </div>
                     
                     <div>
