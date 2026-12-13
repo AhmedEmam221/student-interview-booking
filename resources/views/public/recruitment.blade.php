@@ -10,11 +10,9 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <!-- Technical Track -->
         <a href="{{ route('registration.track', 'technical') }}" 
-           class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 hover:shadow-lg hover:border-primary-300 transition-all duration-300 group">
-            <div class="text-center mb-6">
-                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-100 text-primary-600 group-hover:bg-primary-600 group-hover:text-white transition-colors">
-                    <i class="fas fa-code text-3xl"></i>
-                </div>
+           class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 hover:shadow-lg hover:border-primary-300 transition-all duration-300 group flex items-center">
+            <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mb-6 flex-shrink-0">
+                <i class="fas fa-snowflake text-red-400 text-3xl"></i>
             </div>
             <h2 class="text-2xl font-bold text-gray-900 text-center mb-3">Technical</h2>
             <p class="text-gray-600 text-center mb-6">For Computer Science, Engineering, Data Science, Cybersecurity, DevOps and related fields</p>
@@ -41,11 +39,9 @@
 
         <!-- Non-Technical Track -->
         <a href="{{ route('registration.track', 'non-technical') }}" 
-           class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 hover:shadow-lg hover:border-primary-300 transition-all duration-300 group">
-            <div class="text-center mb-6">
-                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-secondary-100 text-secondary-600 group-hover:bg-secondary-600 group-hover:text-white transition-colors">
-                    <i class="fas fa-briefcase text-3xl"></i>
-                </div>
+           class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 hover:shadow-lg hover:border-primary-300 transition-all duration-300 group flex items-center">
+            <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-6 flex-shrink-0">
+                <i class="fas fa-tree text-green-400 text-3xl"></i>
             </div>
             <h2 class="text-2xl font-bold text-gray-900 text-center mb-3">Non-Technical</h2>
             <p class="text-gray-600 text-center mb-6">For Business, Marketing, HR, Design, Management and creative fields</p>

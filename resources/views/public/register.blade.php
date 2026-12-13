@@ -4,8 +4,12 @@
 <div class="max-w-4xl mx-auto">
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div class="bg-primary-600 px-6 py-8">
-            <h1 class="text-3xl font-bold text-white">Hult Prize Interview Registration</h1>
-            <p class="mt-2 text-primary-100">Track: {{ $mainTrack->name }}</p>
+            <h1 class="text-3xl font-bold text-white">Student Interview Registration</h1>
+            <p class="mt-2 text-primary-100">Fill out the form below to book your interview slot</p>
+        </div>
+        
+        <!-- Christmas Header Accent -->
+        <div class="border-b border-red-200">
         </div>
         
         <form action="{{ route('registration.store') }}" method="POST" class="p-6 space-y-8" id="registrationForm">
@@ -14,7 +18,7 @@
             <!-- Step 1: Personal Information -->
             <div class="border-b border-gray-200 pb-8">
                 <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
-                    <span class="bg-primary-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">1</span>
+                    <span class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">1</span>
                     Personal Information
                 </h2>
                 
@@ -52,22 +56,12 @@
                     <div>
                         <label for="major" class="block text-sm font-medium text-gray-700 mb-1">Major <span class="text-red-500">*</span></label>
                         <select id="major" name="major" required
-                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                            onchange="toggleMajorOther(this)">
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors">
                             <option value="">Select Major</option>
                             @foreach($majors as $major)
                                 <option value="{{ $major }}" {{ old('major') == $major ? 'selected' : '' }}>{{ $major }}</option>
                             @endforeach
                         </select>
-                        <div id="major_other_container" class="mt-2 hidden">
-                            <label for="major_other" class="block text-sm font-medium text-gray-700 mb-1">Please specify your major <span class="text-red-500">*</span></label>
-                            <input type="text" id="major_other" name="major_other" value="{{ old('major_other') }}"
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                                placeholder="Enter your major">
-                            @error('major_other')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
-                        </div>
                         @error('major')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
@@ -76,49 +70,29 @@
                     <div>
                         <label for="academic_year" class="block text-sm font-medium text-gray-700 mb-1">Academic Year <span class="text-red-500">*</span></label>
                         <select id="academic_year" name="academic_year" required
-                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                            onchange="toggleAcademicYearOther(this)">
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors">
                             <option value="">Select Academic Year</option>
                             @foreach($academicYears as $year)
                                 <option value="{{ $year }}" {{ old('academic_year') == $year ? 'selected' : '' }}>{{ $year }}</option>
                             @endforeach
                         </select>
-                        <div id="academic_year_other_container" class="mt-2 hidden">
-                            <label for="academic_year_other" class="block text-sm font-medium text-gray-700 mb-1">Please specify your academic year <span class="text-red-500">*</span></label>
-                            <input type="text" id="academic_year_other" name="academic_year_other" value="{{ old('academic_year_other') }}"
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                                placeholder="Enter your academic year (e.g., 5th, Masters, PhD)">
-                            @error('academic_year_other')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
-                        </div>
                         @error('academic_year')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Sub-Track <span class="text-red-500">*</span></label>
-                        <div class="space-y-3">
-                            @if($mainTrack->children->isNotEmpty())
-                                <select id="track_id" name="track_id" required
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                                    onchange="loadTimeSlots()">
-                                    <option value="">Select {{ $mainTrack->name }} Sub-track</option>
-                                    @foreach($mainTrack->children as $subTrack)
-                                        <option value="{{ $subTrack->id }}" {{ old('track_id') == $subTrack->id ? 'selected' : '' }}>
-                                            {{ $subTrack->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            @else
-                                <input type="hidden" name="track_id" id="track_id" value="{{ $mainTrack->id }}">
-                                <p class="text-sm text-gray-500">No sub-tracks available for {{ $mainTrack->name }}. Using main track.</p>
-                            @endif
-                            @error('track_id')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
-                        </div>
+                        <label for="track_id" class="block text-sm font-medium text-gray-700 mb-1">Track <span class="text-red-500">*</span></label>
+                        <select id="track_id" name="track_id" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors">
+                            <option value="">Select Track</option>
+                            @foreach($tracks as $track)
+                                <option value="{{ $track->id }}" {{ old('track_id') == $track->id ? 'selected' : '' }}>{{ $track->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('track_id')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
             </div>
@@ -126,7 +100,7 @@
             <!-- Step 2: Strengths & Weaknesses -->
             <div class="border-b border-gray-200 pb-8">
                 <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
-                    <span class="bg-primary-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">2</span>
+                    <span class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">2</span>
                     Strengths & Weaknesses
                 </h2>
                 
@@ -141,7 +115,7 @@
                                         class="h-4 w-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500 transition-colors">
                                     <span class="ml-3 text-sm text-gray-700">{{ $strength->name }}</span>
                                     @if($strength->description)
-                                        <span class="ml-2 text-xs text-gray-400">({{ $strength->description }})</span>
+                                        <span class="ml-2 text-xs text-gray-400">({$strength->description})</span>
                                     @endif
                                 </label>
                             @endforeach
@@ -158,7 +132,7 @@
                                         class="h-4 w-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500 transition-colors">
                                     <span class="ml-3 text-sm text-gray-700">{{ $weakness->name }}</span>
                                     @if($weakness->description)
-                                        <span class="ml-2 text-xs text-gray-400">({{ $weakness->description }})</span>
+                                        <span class="ml-2 text-xs text-gray-400">({$weakness->description})</span>
                                     @endif
                                 </label>
                             @endforeach
@@ -170,7 +144,7 @@
             <!-- Step 3: Student Activity -->
             <div class="border-b border-gray-200 pb-8">
                 <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
-                    <span class="bg-primary-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">3</span>
+                    <span class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">3</span>
                     Student Activity
                 </h2>
                 
@@ -209,7 +183,7 @@
             <!-- Step 4: Additional Information -->
             <div class="border-b border-gray-200 pb-8">
                 <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
-                    <span class="bg-primary-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">4</span>
+                    <span class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">4</span>
                     Additional Information
                 </h2>
                 
@@ -233,7 +207,7 @@
             <!-- Step 5: Interview Slot Selection -->
             <div>
                 <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
-                    <span class="bg-primary-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">5</span>
+                    <span class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">5</span>
                     Select Interview Slot
                 </h2>
                 
@@ -242,14 +216,13 @@
                         <label for="preferred_date" class="block text-sm font-medium text-gray-700 mb-1">Preferred Date <span class="text-red-500">*</span></label>
                         <input type="date" id="preferred_date" name="preferred_date" value="{{ old('preferred_date') }}" required
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
-                            min="{{ now()->format('Y-m-d') }}"
-                            max="2026-12-17">
+                            min="{{ now()->format('Y-m-d') }}">
                     </div>
                     
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Available Time Slots <span class="text-red-500">*</span></label>
                         <div id="timeSlotsContainer" class="space-y-3">
-                            <p class="text-gray-500 text-sm">Please select a sub-track and date first to see available time slots.</p>
+                            <p class="text-gray-500 text-sm">Please select a track and date first to see available time slots.</p>
                         </div>
                         <input type="hidden" name="schedule_slot_id" id="schedule_slot_id" required>
                         @error('schedule_slot_id')
@@ -262,7 +235,7 @@
             <!-- Submit -->
             <div class="pt-6 border-t border-gray-200">
                 <button type="submit" 
-                    class="w-full md:w-auto px-8 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 focus:ring-4 focus:ring-primary-300 transition-colors">
+                    class="w-full md:w-auto px-8 py-3 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 focus:ring-4 focus:ring-red-300 transition-colors">
                     <i class="fas fa-paper-plane mr-2"></i>
                     Submit Application
                 </button>
@@ -270,7 +243,6 @@
         </form>
     </div>
 </div>
-@endsection
 
 @push('scripts')
 <script>
@@ -281,11 +253,11 @@
     const slotIdInput = document.getElementById('schedule_slot_id');
     
     async function loadTimeSlots() {
-        const trackId = trackSelect ? trackSelect.value : null;
+        const trackId = trackSelect.value;
         const date = dateInput.value;
         
         if (!trackId || !date) {
-            timeSlotsContainer.innerHTML = '<p class="text-gray-500 text-sm">Please select a sub-track and date first to see available time slots.</p>';
+            timeSlotsContainer.innerHTML = '<p class="text-gray-500 text-sm">Please select a track and date first to see available time slots.</p>';
             return;
         }
         
@@ -301,7 +273,7 @@
             }
             
             timeSlotsContainer.innerHTML = data.slots.map(slot => `
-                <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-primary-300 hover:bg-primary-50 transition-colors">
+                <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-red-300 hover:bg-red-50 transition-colors">
                     <input type="radio" name="schedule_slot_id" value="${slot.id}" 
                         class="h-4 w-4 text-primary-600 border-gray-300 focus:ring-primary-500"
                         ${slotIdInput.value == slot.id ? 'checked' : ''}>
@@ -324,9 +296,7 @@
         }
     }
     
-    if (trackSelect) {
-        trackSelect.addEventListener('change', loadTimeSlots);
-    }
+    trackSelect.addEventListener('change', loadTimeSlots);
     dateInput.addEventListener('change', loadTimeSlots);
     
     // Show/hide activity name field
@@ -348,48 +318,5 @@
     
     // Initialize on page load
     toggleActivityField();
-    
-    // Toggle Major "Other" field
-    function toggleMajorOther(select) {
-        const container = document.getElementById('major_other_container');
-        const input = document.getElementById('major_other');
-        if (select.value === 'Other') {
-            container.classList.remove('hidden');
-            input.required = true;
-        } else {
-            container.classList.add('hidden');
-            input.required = false;
-            input.value = '';
-        }
-    }
-    
-    // Toggle Academic Year "Other" field
-    function toggleAcademicYearOther(select) {
-        const container = document.getElementById('academic_year_other_container');
-        const input = document.getElementById('academic_year_other');
-        if (select.value === 'Other') {
-            container.classList.remove('hidden');
-            input.required = true;
-        } else {
-            container.classList.add('hidden');
-            input.required = false;
-            input.value = '';
-        }
-    }
-    
-    // Initialize on page load
-    toggleActivityField();
-    
-    // Initialize Major Other field if already selected
-    const majorSelect = document.getElementById('major');
-    if (majorSelect) {
-        toggleMajorOther(majorSelect);
-    }
-    
-    // Initialize Academic Year Other field if already selected
-    const academicYearSelect = document.getElementById('academic_year');
-    if (academicYearSelect) {
-        toggleAcademicYearOther(academicYearSelect);
-    }
 </script>
 @endpush

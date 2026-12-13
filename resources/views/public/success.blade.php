@@ -48,17 +48,18 @@
                 </dl>
             </div>
             
-            <div class="bg-primary-50 border border-primary-200 rounded-lg p-4">
-                <h3 class="font-medium text-primary-800 mb-2">Important Information</h3>
-                <ul class="text-sm text-primary-700 space-y-1">
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                <h3 class="font-medium text-red-800 mb-2">Important Information</h3>
+                <ul class="text-sm text-red-700 space-y-1">
                     <li><i class="fas fa-check-circle mr-2"></i>Please arrive 10 minutes before your scheduled time</li>
+                    <li><i class="fas fa-check-circle mr-2"></i>Bring a valid ID and this confirmation</li>
                     <li><i class="fas fa-check-circle mr-2"></i>Your application number is: <strong>{{ $application->application_number }}</strong></li>
-                    <li><i class="fas fa-check-circle mr-2"></i>If you need to reschedule, please reach out to the recruitment booth</li>
+                    <li><i class="fas fa-check-circle mr-2"></i>If you need to reschedule, contact us at least 24 hours in advance</li>
                 </ul>
             </div>
             
             <div class="text-center pt-4">
-                <a href="" class="inline-flex items-center px-6 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 transition-colors">
+                <a href="{{ route('registration.create') }}" class="inline-flex items-center px-6 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 transition-colors">
                     <i class="fas fa-plus mr-2"></i>
                     Submit Another Application
                 </a>
